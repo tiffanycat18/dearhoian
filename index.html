@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dear Hoi An</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@300;400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="video-bg">
+  <video autoplay muted loop playsinline>
+    <source src="Hoi An video.mp4" type="video/mp4">
+  </video>
+</div>
+
+  <header class="site-header">
+    <div class="site-title">Dear Hoi An,</div>
+    <div class="site-subtitle"> "Do you recall when we used to be here? <br> Linking fingers, making vows." <br><br></div>
+    <div class="viet-title">A collection of letters <br> to Hoi An. <br><br> Thư Gửi Hội An</div>
+  </header>
+
+  <main class="desk">
+    <div class="letter-table" id="letter-table"></div>
+
+    <div class="write-section">
+      <div class="write-heading">Write your own letter</div>
+      <div class="write-sub">
+        Write about your memory of Hội An. It can be a moment, a feeling, a person, a place, or something else entirely.
+      </div>
+
+      <div class="write-paper" id="write-paper">
+        <div class="write-to">To Hoi An,</div>
+
+        <textarea
+          class="write-area"
+          id="user-letter"
+          placeholder="I remember the sound of rain on the canal before I found shelter in the doorway of a silk shop on Trần Phú. I never found out whose shop it was…"
+          rows="6"
+        ></textarea>
+
+        <div class="write-optional-row">
+          <input
+            class="write-name-input"
+            type="text"
+            id="writer-name"
+            placeholder="Sign as… (optional — or leave blank to stay anonymous)"
+          />
+        </div>
+
+        <div class="write-consent-row">
+          <label class="consent-label">
+            <input type="checkbox" id="consent-publish" class="consent-check" />
+            <span class="consent-text">
+              I'd like this letter considered for the wall. I understand it may be read and curated before appearing.
+            </span>
+          </label>
+        </div>
+
+        <div class="write-footer">
+          <span class="write-anon" id="anon-note">Sent privately. <br> Only the curator will read this.</span>
+          <button class="write-submit" onclick="submitLetter()">Seal &amp; <br>Send</button>
+        </div>
+
+        <div class="submitted-msg" id="submitted-msg">
+          <div class="submitted-icon">✦</div>
+          <div class="submitted-title">Your letter has been sealed.</div>
+          <div class="submitted-body" id="submitted-body">It will find its place among the others.</div>
+        </div>
+
+        <div class="submit-error" id="submit-error">
+          Something went wrong with the post. Please try again.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="overlay" id="overlay" onclick="closeOverlay(event)">
+    <div class="letter-modal" id="letter-modal">
+      <button class="letter-close" onclick="closeModal()">✕</button>
+      <div id="modal-content"></div>
+      <div class="letter-nav">
+        <button class="lnav-btn" onclick="navLetter(-1)">← previous letter</button>
+        <span class="lnav-counter" id="nav-counter"></span>
+        <button class="lnav-btn" onclick="navLetter(1)">next letter →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
